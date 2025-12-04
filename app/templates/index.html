@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AQI Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Cloud animation background -->
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <div class="container">
+        <h2>Air Quality Index Prediction</h2>
+
+        <form method="POST" action="/predict">
+            <div class="row">
+                <input type="number" name="date" placeholder="Date" required>
+                <input type="number" name="month" placeholder="Month" required>
+                <input type="number" name="year" placeholder="Year" required>
+                <input type="number" name="holidays" placeholder="Holidays Count" required>
+                <input type="number" name="days" placeholder="Days" required>
+            </div>
+
+            <div class="row">
+                <input type="number" step="any" name="pm25" placeholder="PM2.5" required>
+                <input type="number" step="any" name="pm10" placeholder="PM10" required>
+                <input type="number" step="any" name="no2" placeholder="NO2" required>
+                <input type="number" step="any" name="so2" placeholder="SO2" required>
+                <input type="number" step="any" name="co" placeholder="CO" required>
+                <input type="number" step="any" name="ozone" placeholder="Ozone" required>
+            </div>
+
+            <button type="submit">Predict AQI</button>
+        </form>
+
+        {% if result %}
+            <h3>Predicted AQI: {{ result }}</h3>
+            <p><strong>Category:</strong> {{ category }}</p>
+        {% endif %}
+
+        {% if error %}
+            <p class="error"><strong>Error:</strong> {{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

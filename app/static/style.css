@@ -1,0 +1,135 @@
+/* =======================================
+   BODY & BACKGROUND
+======================================= */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #87ceeb 0%, #b0e0e6 100%);
+    height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =======================================
+   CLOUDS ANIMATION
+======================================= */
+.clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.cloud {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: moveClouds 60s linear infinite;
+}
+
+.cloud1 { width: 150px; height: 80px; top: 50px; left: -200px; }
+.cloud2 { width: 200px; height: 100px; top: 120px; left: -300px; animation-duration: 90s; }
+.cloud3 { width: 120px; height: 60px; top: 200px; left: -150px; animation-duration: 70s; }
+
+@keyframes moveClouds {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(120vw); }
+}
+
+/* =======================================
+   CONTAINER
+======================================= */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 900px;
+    margin: 50px auto;
+    padding: 30px 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+}
+
+/* =======================================
+   FORM HEADINGS
+======================================= */
+.container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* =======================================
+   FORM ROWS
+======================================= */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* =======================================
+   INPUT FIELDS
+======================================= */
+input[type="number"] {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+input[type="number"]:hover,
+input[type="number"]:focus {
+    border-color: #1e90ff;
+    background-color: #e6f2ff;
+    outline: none;
+}
+
+/* =======================================
+   BUTTON
+======================================= */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #1e90ff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #104e8b;
+    transform: scale(1.03);
+}
+
+/* =======================================
+   RESULT / ERROR
+======================================= */
+h3 {
+    text-align: center;
+    margin-top: 20px;
+    color: #333;
+}
+
+p {
+    text-align: center;
+    font-size: 16px;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    font-weight: bold;
+}
+
